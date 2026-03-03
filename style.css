@@ -1,0 +1,379 @@
+:root {
+  --bg: #000;
+  --surface: #0a0a0a;
+  --border: #262626;
+  --text-primary: #fff;
+  --text-secondary: #9ca3af;
+  --accent: #fff;
+  --radius: 12px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  background: var(--bg);
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+}
+
+.container {
+  width: 100%;
+  max-width: 420px;
+  padding: 2rem 1rem 3rem;
+}
+
+/* ---------------- HEADER ---------------- */
+header {
+  margin-bottom: 2rem;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.logo h1 {
+  font-size: 0.9rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.balance-card {
+  margin-top: 1.5rem;
+}
+
+.balance-card p {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+}
+
+.balance-card h2 {
+  margin-top: 0.25rem;
+  font-size: 2.4rem;
+  font-weight: 700;
+}
+
+/* ---------------- STATS ---------------- */
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.stat-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+}
+
+.stat-item span {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.stat-item h3 {
+  margin-top: 0.5rem;
+  font-size: 1.2rem;
+}
+
+/* ---------------- CONTROLS ---------------- */
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.controls input {
+  background: transparent;
+  border: 1px solid var(--border);
+  padding: 0.85rem 1rem;
+  color: white;
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+}
+
+.controls input:focus {
+  outline: none;
+  border-color: white;
+}
+
+.btn-add {
+  background: var(--accent);
+  color: var(--bg);
+  border: none;
+  padding: 0.9rem;
+  border-radius: var(--radius);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+/* ---------------- TRANSACTIONS ---------------- */
+.transaction-section {
+  margin-top: 1rem;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.section-header h2 {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.filter-btns button {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 0.7rem;
+  cursor: pointer;
+  text-transform: uppercase;
+  gap: 0.75rem;
+  padding: 0.15rem;
+}
+
+.filter-btns .active {
+  color: white;
+  text-decoration: underline;
+}
+
+.transaction-list {
+  list-style: none;
+  max-height: 300px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.transaction-item {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.transaction-item p {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+
+
+.transaction-item span {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+}
+
+.amount-income {
+  color: white;
+  font-weight: 600;
+}
+
+.amount-expense {
+  color: #9ca3af;
+  font-weight: 600;
+}
+
+.delete-btn {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+/* ---------------- MODAL ---------------- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.2s;
+  z-index: 999;
+}
+
+
+
+.modal-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-content {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  width: 90%;
+  max-width: 380px;
+  padding: 1.8rem;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.modal-header h2 {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 1.4rem;
+  color: white;
+  cursor: pointer;
+}
+
+/* -------- LABEL STYLE -------- */
+.form-label {
+  display: block;
+  font-size: 0.65rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 0.4rem;   /* SPACE BETWEEN LABEL & INPUT */
+}
+
+/* Smaller TYPE label */
+.type-label {
+  margin-bottom: 0.6rem;
+  font-size: 0.6rem;
+}
+
+/* ---------------- FORM ---------------- */
+form input,
+form select {
+  width: 100%;
+  background: transparent;
+  border: 1px solid var(--border);
+  padding: 0.8rem 0.85rem;
+  border-radius: var(--radius);
+  color: white;
+  font-size: 0.85rem;
+}
+
+form select option {
+  background: black;
+  color: white;
+}
+
+.form-group {
+  margin-bottom: 1.4rem;
+}
+
+.btn-submit {
+  width: 100%;
+  background: white;
+  color: black;
+  border: none;
+  padding: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+
+/* -------- TYPE TOGGLE -------- */
+
+.type-toggle input {
+  display: none;
+}
+
+.type-toggle label {
+  text-align: center;
+  padding: 0.80rem 0;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  background: var(--surface);
+  color: var(--text-secondary);
+  transition: all 0.2s ease;
+}
+
+/* ACTIVE STATE */
+.type-toggle input:checked + label {
+  background: white;
+  color: black;
+  font-weight: 700;
+}
+
+
+/* Placeholder tone */
+form input::placeholder {
+  color: #6b7280;
+}
+
+/* -------- TYPE TOGGLE (SPACING FIX) -------- */
+.type-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+/* -------- CATEGORY EXTRA SPACE -------- */
+select {
+  margin-top: 0.1rem;
+}
+
+
+.form-group {
+  margin-bottom: 1.2rem;
+}
+
+.form-label {
+  margin-bottom: 0.35rem;
+  font-size: 0.65rem;
+}
+
+.type-label {
+  margin-bottom: 0.5rem; /* stops touching toggle */
+}
+
+form input,
+form select {
+  padding: 0.75rem 0.85rem;
+}
+
+.type-toggle label {
+  padding: 0.7rem 0;
+}
+
+select {
+  margin-top: 0.15rem;
+}
